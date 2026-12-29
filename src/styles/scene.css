@@ -859,14 +859,3 @@ svg .ribbon text {
   background: var(--cream);
   font-size: 14px;
 }
-
-/* 배경음악 플레이어. 유튜브가 요구하는 최소 크기는 200×200입니다. */
-.bgm {
-  position: absolute;
-  right: max(8px, env(safe-area-inset-right));
-  top: 56px; /* 아래쪽의 이름표와 계단을 가리지 않는 자리 */
-  width: 200px;
-  height: 200px;
-  border: 2px solid var(--ink);
-  background: var(--ink);
-}

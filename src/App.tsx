@@ -9,7 +9,6 @@ import { blankLetter, LetterPanel } from './panels/LetterPanel.tsx'
 import { MenuPanel } from './panels/MenuPanel.tsx'
 import { PanelDialog } from './panels/PanelDialog.tsx'
 import { PortfolioPanel } from './panels/PortfolioPanel.tsx'
-import { Bgm } from './scene/Bgm.tsx'
 import { Cellar } from './scene/Cellar.tsx'
 import { Desk } from './scene/Desk.tsx'
 import { Entrance, type Phase } from './scene/Entrance.tsx'
@@ -74,8 +73,6 @@ export function App() {
       <button type="button" className="sound-toggle" aria-pressed={soundOn} onClick={toggleSound}>
         소리 {soundOn ? '끄기' : '켜기'}
       </button>
-      {/* 대표작을 듣는 동안(포트폴리오)에는 배경음악을 멈춥니다. */}
-      {phase === 'inside' && soundOn && <Bgm paused={panel === 'portfolio' || at === 'bar'} />}
       {phase === 'inside' && panel && (
         <PanelDialog name={panel} title={titles[panel]} closeOnBackdrop={panel !== 'order'} onClose={close}>
           {panel === 'menu' && <MenuPanel onOrder={() => open('order')} />}
