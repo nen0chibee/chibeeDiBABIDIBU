@@ -1,0 +1,2 @@
+LP 표지로 쓸 사진(jpg, png, webp)을 이 폴더에 올린 뒤,
+content/portfolio.yaml 의 해당 영상에 cover: 파일이름.jpg 를 한 줄 적어 주세요.

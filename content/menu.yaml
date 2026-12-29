@@ -1,0 +1,56 @@
+# ───────── 메뉴판(가격표) ─────────
+# 이 파일을 고치면 메뉴판과 주문 편지의 가격이 함께 바뀝니다.
+# 가격은 원 단위 숫자로, 쉼표 없이 적어 주세요. (3만원 → 30000)
+# 메뉴를 추가하려면 "- id:"부터 한 덩어리를 복사해서 아래에 붙이세요.
+# id는 영어 소문자, 숫자, - 만 쓰고 서로 겹치지 않게 해 주세요.
+
+sample: true # 실제 가격으로 바꾼 뒤 false로 고치세요
+
+sections:
+  - title: 화음가이드
+    pick: one # 이 묶음에서는 하나만 고를 수 있어요
+    items:
+      - id: cover-copy
+        name: 커버곡 카피
+        unit: 곡
+        price: 30000
+        tracks: # 기본 트랙 수와, 넘는 트랙 1개당 추가 요금
+          base: 2
+          price: 5000
+        special: # 요금을 따로 받는 곡. 손님이 체크하면 인원수로 계산해요
+          name: Alice in Musicland
+          unit: 인
+          price: 30000
+          note: 멤버별 트랙
+      - id: cover-original-arrange
+        name: 커버곡 창작
+        unit: 곡
+        price: 50000
+        tracks: # 기본 트랙 수와, 넘는 트랙 1개당 추가 요금
+          base: 2
+          price: 10000
+        special: # 요금을 따로 받는 곡. 손님이 체크하면 인원수로 계산해요
+          name: Alice in Musicland
+          unit: 인
+          price: 50000
+          note: 멤버별 트랙
+      - id: original-song
+        name: 오리지널곡
+        unit: 곡
+        price: 100000
+        tracks: # 기본 트랙 수와, 넘는 트랙 1개당 추가 요금
+          base: 2
+          price: 10000
+        double: 저작권 양도 # 고르면 추가 트랙까지 합친 금액이 2배
+
+  - title: 믹싱
+    items:
+      - id: mix-master
+        name: 믹스마스터링
+        unit: 인
+        price: 50000
+        note: 에디팅 포함
+      - id: editing-only
+        name: Only 에디팅
+        unit: 트랙
+        price: 10000

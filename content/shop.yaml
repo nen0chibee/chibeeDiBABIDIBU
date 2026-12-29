@@ -1,0 +1,50 @@
+# ───────── 가게 정보, 연락처, 신청서 ─────────
+
+sample: true # 안내 문구(notices)까지 확정한 뒤 false로 고치세요
+
+name: 치비디바비디 부
+tagline: 화음과 믹싱을 주문받는 작은 카페
+
+discordId: nen0chibee
+letterTo: 네노치비 # 주문 편지 맨 위의 받는 사람 (Dear. 네노치비)
+
+notices: # 메뉴판 아래에 보이는 안내
+  - 표시된 금액은 예상 금액이며, 상담 후 확정됩니다.
+  - 보컬 파일은 가능하면 WAV로 준비해 주세요.
+  - MR과 참고용 원곡을 함께 보내 주시면 작업에 도움이 됩니다.
+
+# 주문 편지의 입력칸. type은 text(한 줄), textarea(여러 줄), number(숫자), select(고르기)
+# select는 아래에 options: [첫째, 둘째] 를 적어 주세요.
+fields:
+  - label: 참여 인원
+    type: number
+    required: true
+    placeholder: 함께하는 인원 수
+  - label: 원곡 링크
+    type: textarea
+    required: true
+    placeholder: 여러 곡이면 한 줄에 하나씩 적어 주세요
+  - label: 예상 예산
+    type: text
+    required: false
+    placeholder: 생각하는 가격대와 최대 금액
+  - label: 연락처
+    type: text
+    required: true
+    placeholder: 디스코드 ID 등 연락 가능한 곳
+
+# 복사되는 편지. {{ }} 안에는 위 입력칸의 label을 똑같이 적으세요.
+# {{신청 내역}} 과 {{예상 금액}} 은 자동으로 채워집니다.
+template: |
+  [커미션 신청 편지]
+
+  ■ 신청 내역
+  {{신청 내역}}
+  예상 금액: {{예상 금액}}
+
+  ■ 프로젝트 정보
+  참여 인원: {{참여 인원}}명
+  원곡 링크:
+  {{원곡 링크}}
+  예상 예산: {{예상 예산}}
+  연락처: {{연락처}}

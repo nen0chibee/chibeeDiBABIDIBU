@@ -1,0 +1,849 @@
+.stage {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: var(--cream);
+}
+
+.scene {
+  position: absolute;
+  inset: 0;
+}
+
+.fit {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  width: min(100vw, calc(100svh * 1200 / 760));
+  aspect-ratio: 1200 / 760;
+}
+
+.fit[data-layout='portrait'] {
+  width: min(100vw, calc(100svh * 720 / 1200));
+  aspect-ratio: 720 / 1200;
+}
+
+.fit > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+svg text {
+  fill: var(--ink);
+  font-family: var(--title-font);
+  user-select: none;
+}
+
+.shadow {
+  fill: var(--shadow);
+}
+
+/* 그림 위에 얹는 글자와 물건 */
+.signboard path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.500px;
+}
+
+.signboard path:nth-child(2) {
+  fill: var(--orange);
+}
+
+.signboard path:nth-child(3) {
+  stroke: var(--butter);
+}
+
+svg .signboard text {
+  font-size: 48px;
+  letter-spacing: 2px;
+  fill: var(--cream);
+  stroke: var(--ink);
+  stroke-width: 5px;
+  paint-order: stroke;
+}
+
+svg text.arch-sign {
+  font-size: 27px;
+  letter-spacing: 3px;
+  fill: var(--orange-ink);
+}
+
+.open-plate path,
+.open-plate rect {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.500px;
+}
+
+.open-plate rect:nth-of-type(1) {
+  fill: var(--yellow);
+}
+
+.open-plate rect:nth-of-type(2) {
+  fill: var(--cream);
+  stroke-width: 1px;
+}
+
+svg .open-plate text {
+  font-size: 19px;
+  letter-spacing: 2px;
+  fill: var(--orange-ink);
+}
+
+svg .open-plate text.closed-text {
+  font-size: 14.5px;
+  letter-spacing: 1px;
+}
+
+.picture-frame {
+  fill: var(--cream);
+  stroke: var(--wood-deep);
+  stroke-width: 3px;
+}
+
+.board-rule {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2px;
+}
+
+.board-rule {
+  stroke: var(--orange);
+  stroke-width: 1.500px;
+}
+
+.board-lines path {
+  fill: none;
+  stroke: var(--wood-deep);
+  stroke-width: 5px;
+  stroke-linecap: round;
+}
+
+.board-lines .faint {
+  stroke: var(--wood);
+  stroke-width: 3px;
+  opacity: 0.6;
+}
+
+svg text.bar-sign {
+  font-size: 25px;
+  letter-spacing: 4px;
+  fill: var(--cream);
+  stroke: var(--ink);
+  stroke-width: 3px;
+  paint-order: stroke;
+}
+
+/* 편지지, 봉투, 펜 */
+.sheet,
+.env-back,
+.env-front path,
+.env-flap,
+.env-seal > *,
+.pen > path {
+  stroke: var(--ink);
+  stroke-width: 2px;
+  stroke-linejoin: round;
+}
+
+.sheet {
+  fill: #fffdf4;
+}
+
+.sheet-edge {
+  fill: none;
+  stroke: var(--orange);
+  stroke-width: 1.500px;
+}
+
+.sheet-lines {
+  fill: none;
+  stroke: var(--wood);
+  stroke-width: 2.500px;
+  stroke-linecap: round;
+}
+
+.env-back,
+.env-flap {
+  fill: #ffe9a3;
+}
+
+.env-front path {
+  fill: #fff3cf;
+}
+
+.env-back,
+.env-front path,
+.env-flap,
+.env-seal > * {
+  stroke-width: 4px;
+}
+
+.env-seal > path:first-child {
+  fill: var(--orange);
+}
+
+.env-seal circle {
+  fill: #ffa947;
+}
+
+.env-seal .note {
+  fill: none;
+  stroke: var(--cream);
+  stroke-width: 5px;
+}
+
+.pen > path {
+  fill: var(--orange);
+}
+
+.pen > .shadow {
+  fill: var(--shadow);
+  stroke: none;
+}
+
+.pen > .grip {
+  fill: var(--wood-deep);
+}
+
+.pen > .nib {
+  fill: var(--yellow);
+}
+
+.pen > .clip {
+  stroke: var(--butter);
+  stroke-width: 4px;
+}
+
+/* 돌아가는 레코드 */
+.record {
+  animation: spin 6s linear infinite paused;
+}
+
+.active .record {
+  animation-play-state: running;
+}
+
+.record .vinyl {
+  fill: #4b2a17;
+  stroke: var(--ink);
+  stroke-width: 2.500px;
+}
+
+.record .groove {
+  fill: none;
+  stroke: #7d4c2c;
+  stroke-width: 2px;
+}
+
+.gear-front {
+  fill: #33190b;
+}
+
+.cover-edge {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1px;
+}
+
+.record .platter {
+  fill: #6b4526;
+  stroke: var(--ink);
+  stroke-width: 2px;
+}
+
+.record .dimple {
+  fill: #8a5a38;
+  stroke: #33190b;
+  stroke-width: 1.500px;
+}
+
+.record .sheen {
+  fill: #ffd98a;
+  opacity: 0.2;
+}
+
+.record .label {
+  stroke: var(--ink);
+  stroke-width: 2px;
+}
+
+.record .label-note {
+  fill: none;
+  stroke: var(--cream);
+  stroke-width: 5px;
+}
+
+.record .pin {
+  fill: var(--ink);
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* 상호작용 마크 */
+.touch-mark {
+  pointer-events: none;
+}
+
+.touch-mark .float {
+  animation: float 2.8s ease-in-out infinite;
+}
+
+.touch-mark .glow {
+  fill: #fff6c9;
+  opacity: 0.55;
+  animation: glow 2.8s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.touch-mark .rays path {
+  fill: var(--butter);
+  stroke: var(--ink);
+  stroke-width: 5px;
+  stroke-linejoin: round;
+}
+
+.touch-mark .rim {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 15px;
+  stroke-linejoin: round;
+}
+
+.touch-mark .light {
+  fill: #fff3b8;
+}
+
+.touch-mark .dark {
+  fill: #ff9f2e;
+}
+
+.touch-mark .ring {
+  fill: var(--cream);
+  stroke: var(--ink);
+  stroke-width: 6px;
+}
+
+.touch-mark .gem {
+  fill: var(--orange);
+  stroke: var(--ink);
+  stroke-width: 5px;
+}
+
+.touch-mark .shine {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 6px;
+  stroke-linecap: round;
+}
+
+.touch-mark .spark {
+  fill: #fff;
+  stroke: var(--orange);
+  stroke-width: 4px;
+  animation: twinkle 2.8s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.touch-mark .spark.late {
+  animation-delay: 1.4s;
+}
+
+.ribbon path {
+  stroke: var(--ink);
+  stroke-width: 1.800px;
+  stroke-linejoin: round;
+}
+
+.ribbon .tail {
+  fill: #d96a12;
+}
+
+.ribbon .fold {
+  fill: var(--orange-ink);
+}
+
+.ribbon .band {
+  fill: var(--orange);
+}
+
+.ribbon .stitch {
+  fill: none;
+  stroke: #ffd98a;
+  stroke-width: 1.200px;
+}
+
+svg .ribbon text {
+  font-size: 21px;
+  letter-spacing: 2.500px;
+  fill: #fffdf2;
+  stroke: #8f3d05;
+  stroke-width: 3px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+
+@keyframes float {
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes glow {
+  50% {
+    transform: scale(1.18);
+    opacity: 0.25;
+  }
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    transform: scale(0.35);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* 누를 수 있는 물건 */
+.hotspot {
+  cursor: pointer;
+  outline: none;
+}
+
+/* 그림은 투명한 부분까지 클릭을 받으므로, 누르는 자리는 Hotspot의 area나 box가 정합니다. */
+.hotspot image {
+  pointer-events: none;
+}
+
+.hotspot .ribbon,
+.hotspot .rim {
+  pointer-events: all;
+}
+
+.hotspot .lift {
+  transition: transform 0.2s;
+}
+
+.hotspot:hover .lift,
+.hotspot:focus-visible .lift {
+  transform: translateY(-4px);
+}
+
+.hotspot .focus-ring {
+  fill: none;
+  stroke: none;
+}
+
+.hotspot:focus-visible .focus-ring {
+  stroke: var(--orange-ink);
+  stroke-width: 6px;
+}
+
+/* 이름표 */
+.name-plate path {
+  stroke: var(--ink);
+  stroke-width: 2px;
+}
+
+.name-plate .shadow {
+  stroke: none;
+}
+
+.name-plate .edge {
+  fill: var(--wood-deep);
+}
+
+.name-plate .face {
+  fill: var(--cream);
+}
+
+.name-plate .rule {
+  fill: none;
+  stroke: var(--orange);
+  stroke-width: 1.500px;
+}
+
+.sample-badge {
+  position: absolute;
+  z-index: 1;
+  top: max(8px, env(safe-area-inset-top));
+  right: max(8px, env(safe-area-inset-right));
+  padding: 2px 10px;
+  background: var(--cream);
+  border: 1px solid var(--ink);
+  font-size: 14px;
+}
+
+/* CLICK 표시 끄기. 끄면 움직임도 함께 멈춥니다. */
+.no-marks .touch-mark {
+  display: none;
+}
+
+.marks-toggle {
+  position: absolute;
+  bottom: max(8px, env(safe-area-inset-bottom));
+  left: max(8px, env(safe-area-inset-left));
+  min-height: 44px;
+  padding: 2px 12px 2px 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--ink);
+  background: var(--cream);
+  font-size: 14px;
+}
+
+.marks-toggle svg {
+  width: 20px;
+  fill: var(--orange);
+  stroke: var(--ink);
+  stroke-width: 1.500;
+  stroke-linejoin: round;
+}
+
+.marks-toggle .slash {
+  stroke-width: 3;
+}
+
+/* 입구 */
+.doorway {
+  position: absolute;
+  padding: 0;
+  border: 0;
+  background: none;
+  perspective: 1400px;
+}
+
+.doorway:focus-visible {
+  outline: 4px solid var(--orange-ink);
+  outline-offset: 4px;
+}
+
+.leaf {
+  position: absolute;
+  inset-block: 0;
+  width: 50%;
+  transition: transform 0.85s cubic-bezier(0.45, 0.05, 0.25, 1);
+}
+
+.leaf img,
+.door-mark {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.leaf.left {
+  left: 0;
+  transform-origin: left center;
+}
+
+.leaf.right {
+  right: 0;
+  transform-origin: right center;
+}
+
+.leaf.right img {
+  scale: -1 1;
+}
+
+.door-mark {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  transition: opacity 0.3s;
+}
+
+/* 문이 열린 단계 */
+:is(.open, .inside, .out) .leaf.left {
+  transform: rotateY(-100deg);
+}
+
+:is(.open, .inside, .out) .leaf.right {
+  transform: rotateY(100deg);
+}
+
+.entrance .touch-mark {
+  transition: opacity 0.3s;
+}
+
+.entrance:not(.closed) .touch-mark,
+:is(.open, .inside, .out) .door-mark {
+  opacity: 0;
+}
+
+/* 문 앞까지 다가가기(1.2초) → 문 열기 → 안으로 지나가기(0.9초). 나갈 때는 거꾸로입니다. */
+.entrance .fit {
+  transition:
+    transform 1.2s cubic-bezier(0.45, 0, 0.25, 1),
+    opacity 0.7s;
+}
+
+.entrance:is(.near, .open, .out, .shut) .fit {
+  transform: translateY(var(--lift)) scale(var(--near));
+}
+
+.entrance.inside .fit {
+  transform: translateY(var(--lift)) scale(calc(var(--near) * 2.2));
+  opacity: 0;
+}
+
+.entrance:is(.inside, .out) .fit {
+  transition-duration: 0.9s, 0.7s;
+}
+
+/* 열린 문 뒤로 실내가 비치도록 entrance 자체는 배경이 없습니다. */
+.entrance.inside {
+  visibility: hidden;
+  transition: visibility 0s 0.9s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hotspot .lift,
+  .leaf,
+  .door-mark {
+    transition: none;
+  }
+
+  .entrance .leaf.leaf {
+    transform: none;
+  }
+
+  .entrance.entrance.entrance .fit {
+    transform: none;
+    transition: opacity 0.2s;
+  }
+}
+
+/* 문 유리 너머로 보일 때와 책상으로 다가갈 때는 실내의 마크를 숨깁니다. */
+.room .touch-mark,
+.cellar .touch-mark {
+  transition: opacity 0.3s;
+}
+
+.room[inert] .touch-mark,
+.cellar[inert] .touch-mark {
+  opacity: 0;
+}
+
+/* 책상이나 LP바를 누르면 상판이 있던 자리에서 일어서며 바로 위 시점이 됩니다. */
+.room .fit {
+  transition:
+    transform 1.1s cubic-bezier(0.5, 0, 0.2, 1),
+    opacity 0.6s ease-out 0.4s;
+}
+
+.room.leaning .fit {
+  transform: scale(2.4);
+  opacity: 0;
+  transition-delay: 0s, 0.25s;
+}
+
+/* 계단을 내려갈 때는 카페가 위로 올라가고 지하방이 아래에서 올라옵니다. */
+.room.leaning.downstairs .fit {
+  transform: translate(-14%, -20%) scale(2.2);
+}
+
+.cellar {
+  overflow: hidden;
+  visibility: hidden;
+  transition: visibility 0s 1.1s;
+}
+
+.cellar.active {
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.cellar .fit {
+  opacity: 0;
+  transform: translate(18%, 42%) scale(0.94);
+  transition:
+    transform 1.1s cubic-bezier(0.3, 0, 0.2, 1),
+    opacity 0.5s ease-in 0.1s;
+}
+
+.cellar.active .fit {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0s, 0.25s;
+}
+
+.cellar.leaning .fit {
+  transform: scale(2.4);
+  transition-delay: 0s, 0.25s;
+}
+
+.top-view {
+  overflow: hidden;
+  visibility: hidden;
+  transition: visibility 0s 1.1s;
+}
+
+.top-view.active {
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.top-view .fit {
+  perspective: 2400px;
+  transition: transform 0.65s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* 편지로 다가가 집어 들기 */
+.top-view.holding .fit {
+  transform: translate(var(--near-x), var(--near-y)) scale(1.45);
+}
+
+.top-view.holding .fit[data-layout='landscape'] {
+  transform: translate(var(--near-x), var(--near-y)) scale(1.05);
+}
+
+#letter-spot .name-plate {
+  transition: opacity 0.3s;
+}
+
+#letter-spot .lift {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.65s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.top-view.holding #letter-spot .lift {
+  transform: translateY(-6%) rotate(-3deg) scale(1.14);
+  filter: drop-shadow(14px 26px 10px rgb(74 44 23 / 0.35));
+}
+
+.top-view.active.holding .touch-mark,
+.top-view.holding #letter-spot .name-plate,
+.top-view.active.holding .top-back {
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+/* 편지로 걸어가는 동안에는 다른 것을 누를 수 없습니다. */
+.walking {
+  pointer-events: none;
+}
+
+.walking .hotspot * {
+  pointer-events: none;
+}
+
+.walking :is(.touch-mark, .back-button) {
+  opacity: 0 !important;
+}
+
+.top-floor {
+  opacity: 0;
+  transition: opacity 0.6s ease-in;
+}
+
+.top-view.active .top-floor {
+  opacity: 1;
+  transition: opacity 0.7s ease-out 0.35s;
+}
+
+.top-plane {
+  position: absolute;
+  opacity: 0;
+  transform: translate(var(--from-x), var(--from-y)) scale(var(--from-scale)) rotateX(var(--tilt));
+  transition:
+    transform 1.1s cubic-bezier(0.5, 0, 0.2, 1),
+    opacity 0.2s 0.9s;
+}
+
+.top-view.active .top-plane {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0s, 0s;
+}
+
+.top-plane > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.top-view .touch-mark,
+.stand-mic,
+.top-back {
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.top-view.active .touch-mark,
+.top-view.active .stand-mic,
+.top-view.active .top-back {
+  opacity: 1;
+  transition: opacity 0.35s 0.8s;
+}
+
+.leave {
+  transition: opacity 0.3s;
+}
+
+.room[inert] .leave {
+  opacity: 0;
+}
+
+.back-button {
+  position: absolute;
+  top: max(10px, env(safe-area-inset-top));
+  left: max(10px, env(safe-area-inset-left));
+  min-height: 48px;
+  padding: 6px 18px 6px 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 4px double var(--ink);
+  background: var(--cream);
+}
+
+.back-button svg {
+  width: 22px;
+  fill: none;
+  stroke: var(--orange-ink);
+  stroke-width: 2.500;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .touch-mark .float,
+  .touch-mark .glow,
+  .touch-mark .spark,
+  .record {
+    animation: none;
+  }
+
+  .room .fit,
+  .room.leaning .fit,
+  .room.leaning.downstairs .fit,
+  .cellar .fit,
+  .cellar.leaning .fit,
+  .top-plane,
+  .top-view.top-view .fit.fit.fit,
+  .top-view.holding #letter-spot .lift,
+  .top-view.active .top-plane {
+    transform: none;
+    transition: opacity 0.2s;
+  }
+}
+
+/* 책상에서는 왼쪽 위에 돌아가기 버튼이 오므로 표시를 옮깁니다. */

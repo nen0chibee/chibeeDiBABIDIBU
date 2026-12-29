@@ -1,0 +1,30 @@
+# ───────── 포트폴리오(LP바) ─────────
+# 위에 적은 영상이 먼저 보입니다.
+# 영상을 추가하려면 "- title:"부터 한 덩어리를 복사해서 붙이세요.
+# url에는 유튜브 주소를 그대로 붙여 넣으면 됩니다.
+# description은 왼쪽 미리보기 아래에 나오는 설명입니다. 여러 줄로 쓰려면 description: | 다음 줄부터 두 칸 더 들여 쓰세요.
+# LP 표지는 유튜브 썸네일이 자동으로 들어갑니다. 다른 사진을 쓰려면 content/covers 폴더에 올리고
+# cover: 파일이름.jpg 를 한 줄 더 적으세요.
+# 제목에 : 이나 # 이 들어가면 "큰따옴표"로 감싸 주세요.
+
+sample: true # 실제 작업물로 바꾼 뒤 false로 고치세요
+
+intro: 지금까지 작업한 영상들을 모았어요.
+
+works:
+  - title: 화음가이드 샘플
+    url: https://www.youtube.com/watch?v=STZKGpHGW8M
+    roles: [화음가이드]
+    description: 화음가이드로 참여한 곡
+  - title: 화음가이드와 보컬 샘플
+    url: https://www.youtube.com/watch?v=hBN201n-TNk
+    roles: [화음가이드, 보컬]
+    description: 화음가이드와 보컬로 참여한 곡
+  - title: 믹싱 샘플
+    url: https://www.youtube.com/watch?v=L9uYALL4p9E
+    roles: [믹싱]
+    description: 믹싱으로 참여한 곡
+  - title: 어쿠스틱 믹싱 샘플
+    url: https://www.youtube.com/watch?v=_fNoiVKZt5k
+    roles: [믹싱]
+    description: 믹싱으로 참여한 어쿠스틱 커버곡
