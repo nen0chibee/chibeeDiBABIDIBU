@@ -53,6 +53,7 @@ const work = z.strictObject({
 const portfolioSchema = z.strictObject({
   sample: z.boolean(),
   intro: z.string(),
+  more: z.url({ protocol: /^https$/, error: 'more에는 https:// 로 시작하는 주소를 적어 주세요' }).optional(),
   works: z.array(work).min(1),
 })
 

@@ -1,5 +1,6 @@
 # ───────── 포트폴리오(LP바) ─────────
-# 위에 적은 영상이 먼저 보입니다.
+# 맨 위에 적은 영상 하나가 대표 LP로 보입니다.
+# more: 에 유튜브 재생목록 주소를 적으면 "더 많은 음원 보기" 링크가 생깁니다.
 # 영상을 추가하려면 "- title:"부터 한 덩어리를 복사해서 붙이세요.
 # url에는 유튜브 주소를 그대로 붙여 넣으면 됩니다.
 # description은 왼쪽 미리보기 아래에 나오는 설명입니다. 여러 줄로 쓰려면 description: | 다음 줄부터 두 칸 더 들여 쓰세요.
@@ -10,6 +11,8 @@
 sample: true # 실제 작업물로 바꾼 뒤 false로 고치세요
 
 intro: 지금까지 작업한 영상들을 모았어요.
+
+more: https://youtube.com/playlist?list=PLkn_JdeHPVWpwPsCa2e_9Y2XACoGywEFC # 테스트용 재생목록
 
 works:
   - title: 화음가이드 샘플
