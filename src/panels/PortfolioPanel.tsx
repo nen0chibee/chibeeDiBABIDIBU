@@ -51,14 +51,10 @@ function NowPlaying({ work }: { work: Work }) {
         ))}
       </ul>
       {work.description && <p className="liner-notes">{work.description}</p>}
-      <a href={work.url} target="_blank" rel="noopener noreferrer">
-        유튜브에서 보기
+      {/* 재생목록이 있으면 그쪽으로, 없으면 지금 영상으로 */}
+      <a href={work.more ?? work.url} target="_blank" rel="noopener noreferrer">
+        {work.more ? '더 많은 샘플 보기' : '유튜브에서 보기'}
       </a>
-      {work.more && (
-        <a className="button lp-more" href={work.more} target="_blank" rel="noopener noreferrer">
-          더 많은 음원 보기
-        </a>
-      )}
     </>
   )
 }
