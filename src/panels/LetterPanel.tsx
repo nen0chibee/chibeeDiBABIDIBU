@@ -240,7 +240,7 @@ export function LetterPanel({ state, onChange }: Props) {
           {status}
         </p>
         <div className="discord">
-          <h3>디스코드로 부치기</h3>
+          <h3>SNS 연락처</h3>
           <p className="discord-id">{shop.discordId}</p>
           <button type="button" className="button" onClick={() => copy(shop.discordId, 'ID를 복사했어요.', 'ID를 직접 선택해서 복사해 주세요.')}>
             ID 복사
