@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { useSound } from './hooks/useSound.ts'
 import { useMarks } from './hooks/useMarks.ts'
 import { usePanel } from './hooks/usePanel.ts'
 import { useMediaQuery } from './hooks/useMediaQuery.ts'
@@ -8,6 +9,7 @@ import { blankLetter, LetterPanel } from './panels/LetterPanel.tsx'
 import { MenuPanel } from './panels/MenuPanel.tsx'
 import { PanelDialog } from './panels/PanelDialog.tsx'
 import { PortfolioPanel } from './panels/PortfolioPanel.tsx'
+import { Bgm } from './scene/Bgm.tsx'
 import { Cellar } from './scene/Cellar.tsx'
 import { Desk } from './scene/Desk.tsx'
 import { Entrance, type Phase } from './scene/Entrance.tsx'
@@ -25,9 +27,34 @@ export function App() {
   const { at, panel, walking, holding, open, go, close } = usePanel()
   const layout = portrait ? 'portrait' : 'landscape'
   const markLabel = finePointer ? 'CLICK' : 'TOUCH'
+  const [soundOn, toggleSound, sfx] = useSound()
+
+  // 장면이 바뀔 때 그 자리에 어울리는 효과음을 냅니다.
+  useEffect(() => {
+    if (phase === 'open') sfx('door')
+    if (phase === 'out') sfx('leave')
+  }, [phase, sfx])
+  useEffect(() => {
+    if (phase !== 'inside') return
+    if (at === 'desk') sfx('wood')
+    if (at === 'cellar') sfx('steps')
+    if (at === 'bar') sfx('vinyl')
+  }, [at]) // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    if (panel === 'menu' || panel === 'order') sfx('paper')
+  }, [panel, sfx])
+  useEffect(() => {
+    if (letter.sealed) sfx('stamp')
+  }, [letter.sealed, sfx])
 
   return (
-    <main className={`stage${walking ? ' walking' : ''}${marks ? '' : ' no-marks'}`}>
+    <main
+      className={`stage${walking ? ' walking' : ''}${marks ? '' : ' no-marks'}`}
+      onClickCapture={(e) => {
+        // 패널 안의 버튼을 누를 때 나는 작은 소리
+        if ((e.target as Element).closest('dialog button, dialog input[type="checkbox"]')) sfx((e.target as Element).closest('.lp') ? 'vinyl' : 'tick')
+      }}
+    >
       <Room layout={layout} markLabel={markLabel} inside={phase === 'inside'} at={at} onDesk={() => go('desk')} onDown={() => go('cellar')} onLeave={() => !walking && setPhase('out')} />
       {phase === 'inside' && (
         <>
@@ -44,6 +71,11 @@ export function App() {
         </svg>
         {markLabel} 표시 {marks ? '끄기' : '켜기'}
       </button>
+      <button type="button" className="sound-toggle" aria-pressed={soundOn} onClick={toggleSound}>
+        소리 {soundOn ? '끄기' : '켜기'}
+      </button>
+      {/* 대표작을 듣는 동안(포트폴리오)에는 배경음악을 멈춥니다. */}
+      {phase === 'inside' && soundOn && <Bgm paused={panel === 'portfolio' || at === 'bar'} />}
       {phase === 'inside' && panel && (
         <PanelDialog name={panel} title={titles[panel]} closeOnBackdrop={panel !== 'order'} onClose={close}>
           {panel === 'menu' && <MenuPanel onOrder={() => open('order')} />}

@@ -847,3 +847,26 @@ svg .ribbon text {
 }
 
 /* 책상에서는 왼쪽 위에 돌아가기 버튼이 오므로 표시를 옮깁니다. */
+
+/* 소리: CLICK 표시 단추 위에 둡니다 */
+.sound-toggle {
+  position: absolute;
+  bottom: calc(max(8px, env(safe-area-inset-bottom)) + 52px);
+  left: max(8px, env(safe-area-inset-left));
+  min-height: 44px;
+  padding: 2px 12px;
+  border: 1px solid var(--ink);
+  background: var(--cream);
+  font-size: 14px;
+}
+
+/* 배경음악 플레이어. 유튜브가 요구하는 최소 크기는 200×200입니다. */
+.bgm {
+  position: absolute;
+  right: max(8px, env(safe-area-inset-right));
+  top: 56px; /* 아래쪽의 이름표와 계단을 가리지 않는 자리 */
+  width: 200px;
+  height: 200px;
+  border: 2px solid var(--ink);
+  background: var(--ink);
+}
