@@ -17,11 +17,6 @@ sections:
         tracks: # 기본 트랙 수와, 넘는 트랙 1개당 추가 요금
           base: 2
           price: 5000
-        special: # 요금을 따로 받는 곡. 손님이 체크하면 인원수로 계산해요
-          name: Alice in Musicland
-          unit: 인
-          price: 30000
-          note: 멤버별 트랙
       - id: cover-original-arrange
         name: 커버곡 창작
         unit: 곡
@@ -29,11 +24,6 @@ sections:
         tracks: # 기본 트랙 수와, 넘는 트랙 1개당 추가 요금
           base: 2
           price: 10000
-        special: # 요금을 따로 받는 곡. 손님이 체크하면 인원수로 계산해요
-          name: Alice in Musicland
-          unit: 인
-          price: 50000
-          note: 멤버별 트랙
       - id: original-song
         name: 오리지널곡
         unit: 곡
