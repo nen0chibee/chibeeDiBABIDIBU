@@ -1,18 +1,30 @@
 /** 효과음은 음원 파일 없이 그 자리에서 만들어 냅니다. */
 let ctx: AudioContext | undefined
-let doorbell: AudioBuffer | undefined
+
+// 음원 파일은 첫 누름에 바로 낼 수 있도록 페이지가 열리면 받아 둡니다.
+const clips: Partial<Record<'door' | 'steps', AudioBuffer>> = {}
+for (const name of ['door', 'steps'] as const) {
+  void fetch(`${import.meta.env.BASE_URL}audio/${name}.mp3`)
+    .then((res) => res.arrayBuffer())
+    .then((data) => new OfflineAudioContext(1, 1, 44100).decodeAudioData(data))
+    .then((buffer) => (clips[name] = buffer))
+    .catch(() => {})
+}
+
+/** 받아 둔 음원이 있으면 틀고 true */
+function clip(name: 'door' | 'steps') {
+  const buffer = clips[name]
+  if (!buffer) return false
+  const source = ctx!.createBufferSource()
+  source.buffer = buffer
+  source.connect(ctx!.destination)
+  source.start()
+  return true
+}
 
 /** 브라우저는 누르기 전에는 소리를 막으므로, 첫 누름에서 불러 줍니다. */
 export function wakeAudio() {
-  if (!ctx) {
-    ctx = new AudioContext()
-    // 문 종소리는 음원 파일을 씁니다. 아직 못 받았으면 만들어 낸 종소리가 납니다.
-    void fetch(`${import.meta.env.BASE_URL}audio/door.mp3`)
-      .then((res) => res.arrayBuffer())
-      .then((data) => ctx!.decodeAudioData(data))
-      .then((buffer) => (doorbell = buffer))
-      .catch(() => {})
-  }
+  ctx ??= new AudioContext()
   if (ctx.state === 'suspended') void ctx.resume()
 }
 
@@ -58,14 +70,12 @@ const ring = (freq: number, delay: number) => {
 
 const sounds = {
   door: () => {
-    if (!doorbell) return [1568, 2093, 1760, 2349].forEach((f, i) => ring(f, i * 0.11))
-    const source = ctx!.createBufferSource()
-    source.buffer = doorbell
-    source.connect(ctx!.destination)
-    source.start()
+    if (!clip('door')) [1568, 2093, 1760, 2349].forEach((f, i) => ring(f, i * 0.11))
   },
   leave: () => [2093, 1568].forEach((f, i) => ring(f, i * 0.14)),
-  steps: () => [0, 0.26, 0.52, 0.78].forEach((d) => noise(d, 0.12, 0.5, 180)),
+  steps: () => {
+    if (!clip('steps')) [0, 0.26, 0.52, 0.78].forEach((d) => noise(d, 0.12, 0.5, 180))
+  },
   wood: () => tone(220, 0, 0.14, 0.2, 'triangle'),
   paper: () => [0, 0.09].forEach((d) => noise(d, 0.16, 0.18, 3200)),
   vinyl: () => {

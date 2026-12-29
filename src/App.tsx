@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useBgm } from './hooks/useBgm.ts'
 import { useSound } from './hooks/useSound.ts'
 import { useMarks } from './hooks/useMarks.ts'
@@ -32,15 +32,19 @@ export function App() {
   // 안에 있는 동안 배경음악을 틀고, 대표작을 듣는 곳(LP바, 포트폴리오)에서는 멈춥니다.
   const startBgm = useBgm(soundOn && ['near', 'open', 'inside'].includes(phase) && panel !== 'portfolio' && at !== 'bar')
 
+  const from = useRef(at)
   // 장면이 바뀔 때 그 자리에 어울리는 효과음을 냅니다.
   useEffect(() => {
+    if (phase === 'near') sfx('steps') // 문 앞까지 걸어가기
     if (phase === 'open') sfx('door')
     if (phase === 'out') sfx('leave')
   }, [phase, sfx])
   useEffect(() => {
     if (phase !== 'inside') return
     if (at === 'desk') sfx('wood')
-    if (at === 'cellar') sfx('steps')
+    // 계단을 내려갈 때와 다시 올라올 때
+    if ((at === 'cellar' && from.current === 'room') || (at === 'room' && from.current === 'cellar')) sfx('steps')
+    from.current = at
     if (at === 'bar') sfx('vinyl')
   }, [at]) // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
