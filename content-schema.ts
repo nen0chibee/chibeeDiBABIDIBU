@@ -21,6 +21,7 @@ const menuItem = z.strictObject({
   note: z.string().optional(),
   tracks: z.strictObject({ base: z.number().int().min(1).max(99), price }).optional(),
   double: text.optional(),
+  over: z.strictObject({ upTo: z.number().int().min(1).max(99), price }).optional(),
   special: z.strictObject({ name: text, unit: text, price, note: z.string().optional() }).optional(),
 })
 

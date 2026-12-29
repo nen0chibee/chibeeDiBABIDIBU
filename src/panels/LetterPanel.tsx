@@ -43,14 +43,18 @@ function ItemCard({ item, line, onChange }: { item: MenuItem; line?: Order[strin
       <button type="button" className="item-pick" aria-pressed={picked} onClick={() => onChange(picked ? undefined : { quantity: 1, tracks: item.tracks?.base })}>
         <span className="item-name">{item.name}</span>
         <span className="price">
-          {toMan(item.price)} / {item.unit}
+          {toMan(item.price)} / {item.over ? `${item.over.upTo}${item.unit}까지` : item.unit}
         </span>
-        {item.note && <span className="item-note">{item.note}</span>}
+        {(item.note || item.over) && (
+          <span className="item-note">
+            {[item.note, item.over && `${item.over.upTo}${item.unit} 초과 시 1${item.unit}당 +${toMan(item.over.price)}`].filter(Boolean).join(' · ')}
+          </span>
+        )}
       </button>
       {line && (
         <div className="item-controls">
           <Stepper
-            label={special ? '참여 인원 수' : `${item.name} 수량`}
+            label={special ? '참여 인원 수' : item.over ? `${item.name} 인원` : `${item.name} 수량`}
             value={line.quantity}
             min={0}
             max={99}

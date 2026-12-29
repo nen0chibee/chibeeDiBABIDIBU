@@ -23,10 +23,15 @@ export function MenuPanel({ onOrder }: { onOrder: () => void }) {
                     <span className="price">{toMan(item.price)}</span>
                   </div>
                   <p className="menu-note">
-                    {item.unit}당{item.tracks && ` · 기본 ${item.tracks.base}트랙 포함`}
+                    {item.over ? `${item.over.upTo}${item.unit}까지` : `${item.unit}당`}{item.tracks && ` · 기본 ${item.tracks.base}트랙 포함`}
                     {item.note && ` · ${item.note}`}
                   </p>
                   {item.tracks && <p className="menu-note">+ 트랙 추가 {toMan(item.tracks.price)} / 트랙</p>}
+                  {item.over && (
+                    <p className="menu-note">
+                      + {item.unit} 추가 {toMan(item.over.price)} / {item.unit}
+                    </p>
+                  )}
                   {item.double && <p className="menu-note">+ {item.double} 시 총액 ×2</p>}
                   {item.special && (
                     <p className="menu-note">

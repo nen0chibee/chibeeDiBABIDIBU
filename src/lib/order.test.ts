@@ -43,6 +43,13 @@ test('특정 곡은 인원수로 계산하고, 하나만 고르는 묶음은 바
   assert.deepEqual(Object.keys(next).sort(), ['mix', 'song'])
 })
 
+test('over: 정해진 인원까지는 기본 가격, 넘으면 1명당 추가', () => {
+  const mix = [{ id: 'm', name: '믹스마스터링', unit: '인', price: 50000, over: { upTo: 2, price: 20000 } }]
+  for (const [quantity, won] of [[1, 50000], [2, 50000], [3, 70000], [5, 110000]]) assert.equal(orderTotal(mix, { m: { quantity } }), won)
+  assert.equal(orderTotal(mix, { m: { quantity: 0 } }), 0)
+  assert.equal(orderLines(mix, { m: { quantity: 3 } }), '- 믹스마스터링 3인 (추가 1인): 70,000원')
+})
+
 test('fillTemplate', () => {
   assert.equal(fillTemplate('a: {{ 연락처 }} / {{링크}}', { 연락처: '', 링크: 'x' }), 'a: - / x')
   assert.equal(fillTemplate('{{a}} {{연락처}}', { a: '{{연락처}} $&', 연락처: 'y' }), '{{연락처}} $& y')

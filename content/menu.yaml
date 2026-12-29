@@ -39,6 +39,9 @@ sections:
         name: 믹스마스터링
         unit: 인
         price: 50000
+        over: # 2인까지는 위 가격, 3명째부터 1인당 추가 요금
+          upTo: 2
+          price: 20000
         note: 에디팅 포함
       - id: editing-only
         name: Only 에디팅
