@@ -9,6 +9,7 @@ discordId: nen0chibee
 letterTo: 네노치비 # 주문 편지 맨 위의 받는 사람 (Dear. 네노치비)
 
 notices: # 메뉴판 아래에 보이는 안내
+  - "배경음악: Music provided by 브금대통령 · Bossa Lounge (youtu.be/Xca6VnSrDJo)"
   - 표시된 금액은 예상 금액이며, 상담 후 확정됩니다.
   - 보컬 파일은 가능하면 WAV로 준비해 주세요.
   - MR과 참고용 원곡을 함께 보내 주시면 작업에 도움이 됩니다.
