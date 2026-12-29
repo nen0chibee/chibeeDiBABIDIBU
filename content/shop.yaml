@@ -9,13 +9,15 @@ discordId: nen0chibee
 letterTo: 네노치비 # 주문 편지 맨 위의 받는 사람 (Dear. 네노치비)
 
 notices: # 메뉴판 아래에 보이는 안내
-  - -"BGM: Music provided by 브금대통령 · Bossa Lounge (youtu.be/Xca6VnSrDJo)"
-  - -표시된 금액은 예상 금액이며, 최종 가격은 문의 부탁드립니다.
-  - -보컬 파일은 가능하면 24Bit/48,000/WAV로 준비해 주세요.
-  - -MR과 참고용 원곡을 함께 보내 주시면 작업에 도움이 됩니다.
-  - -라인업은 네노치비 @nen0chibee 로 기재해주세요!
-  - -디스코드 연락처는 견적 작성 완료 후 확인하실 수 있습니다.
-  - -디스코드 외에도 동일한 ID의 X프로필로 신청 가능합니다.
+  - "🎵Music provided by 브금대통령"
+  - "🎵Track : Bossa Lounge - (youtu.be/Xca6VnSrDJo)"
+  -
+  - 표시된 금액은 예상 금액이며, 최종 가격은 문의 부탁드립니다.
+  - 믹스/에디팅의 경우 가능한 24Bit/48,000/WAV 파일로 준비해 주세요.
+  - MR과 참고용 원곡을 함께 보내 주시면 작업에 도움이 됩니다.
+  - 라인업은 반드시 네노치비 @nen0chibee로 기재해주세요!
+  - 디스코드 연락처는 견적 작성 완료 후 확인하실 수 있습니다.
+  - "디스코드 외에도 동일한 ID의 X(구 트위터)로 신청 가능합니다."
 
 # 주문 편지의 입력칸. type은 text(한 줄), textarea(여러 줄), number(숫자), select(고르기)
 # select는 아래에 options: [첫째, 둘째] 를 적어 주세요.
