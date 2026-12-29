@@ -13,6 +13,11 @@ sample: false
 intro: 분야별 대표작이에요.
 
 works:
+  - title: "✿6+5✿ 다온 - Merry Go Round (회전목마)  *동화에디션*"
+    url: https://youtu.be/STZKGpHGW8M
+    roles: [화음가이드]
+    description: 화음가이드 대표작
+    more: https://youtube.com/playlist?list=PLkn_JdeHPVWpwPsCa2e_9Y2XACoGywEFC
   - title: "【Team. Enter】오늘도 벚꽃이 흩날리는 새벽에 Cover"
     url: https://youtu.be/fybadCXIt6s
     roles: [에디팅]
