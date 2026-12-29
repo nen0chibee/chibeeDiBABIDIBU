@@ -47,13 +47,13 @@ const work = z.strictObject({
   url: z.string().refine((url) => youtubeId(url) !== null, { error: '유튜브 영상 주소가 아니에요' }),
   roles: z.array(text),
   description: z.string().optional(),
+  more: z.url({ protocol: /^https$/, error: 'more에는 https:// 로 시작하는 주소를 적어 주세요' }).optional(),
   cover: z.string().regex(/^[^/\\]+\.(jpe?g|png|webp)$/i, { error: '표지는 jpg, png, webp 사진의 파일 이름만 적어 주세요' }).optional(),
 })
 
 const portfolioSchema = z.strictObject({
   sample: z.boolean(),
   intro: z.string(),
-  more: z.url({ protocol: /^https$/, error: 'more에는 https:// 로 시작하는 주소를 적어 주세요' }).optional(),
   works: z.array(work).min(1),
 })
 

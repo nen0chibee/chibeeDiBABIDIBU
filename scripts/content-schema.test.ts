@@ -28,7 +28,7 @@ test('잘못된 내용은 파일명과 위치를 알려 준다', () => {
 })
 
 test('LP 표지 사진은 파일 이름만 받고, 없는 사진이면 알려 준다', () => {
-  const withCover = (cover: string) => broken('portfolio.yaml', '    roles: [화음가이드]\n', `    roles: [화음가이드]\n    cover: ${cover}\n`)
+  const withCover = (cover: string) => broken('portfolio.yaml', /    roles: \[에디팅\]\r?\n/, `    roles: [에디팅]\n    cover: ${cover}\n`)
   assert.throws(withCover('../a.jpg'), /cover/)
   assert.throws(withCover('a.gif'), /cover/)
   const portfolio = withCover('a.jpg')()

@@ -865,17 +865,9 @@
   text-align: center;
 }
 
-/* 대표 LP 하나만 크게 */
-.lp-rack.featured {
-  grid-template-columns: minmax(0, 260px);
-  justify-content: center;
-}
-.lp-rack.featured .lp {
-  cursor: default;
-}
 .lp-more {
   display: block;
   width: fit-content;
-  margin: 20px auto 0;
+  margin: 12px 0;
   text-decoration: none;
 }

@@ -54,44 +54,45 @@ function NowPlaying({ work }: { work: Work }) {
       <a href={work.url} target="_blank" rel="noopener noreferrer">
         유튜브에서 보기
       </a>
+      {work.more && (
+        <a className="button lp-more" href={work.more} target="_blank" rel="noopener noreferrer">
+          더 많은 음원 보기
+        </a>
+      )}
     </>
   )
 }
 
 export function PortfolioPanel({ onOrder }: { onOrder: () => void }) {
-  // 맨 위에 적은 작업이 대표작이에요. 나머지는 more 주소의 재생목록에서 듣습니다.
-  const work = portfolio.works[0]
+  const [index, setIndex] = useState(0)
   return (
     <div className="lp-desk">
       <section className="lp-now" aria-label="미리보기">
         <h2>Now Playing</h2>
-        <NowPlaying work={work} />
+        <NowPlaying key={index} work={portfolio.works[index]} />
         <button type="button" className="button primary" onClick={onOrder}>
           편지로 주문하기
         </button>
       </section>
-      <section className="lp-wall" aria-label="대표 LP">
+      <section className="lp-wall" aria-label="LP 목록">
         <p className="lp-intro">{portfolio.intro}</p>
-        <ul className="lp-rack featured">
-          <li>
-            <div className="lp">
-              <span className="lp-art">
-                <span className="lp-disc" />
-                <span className="lp-sleeve">
-                  <Picture work={work} size="hq" />
+        <ul className="lp-rack">
+          {portfolio.works.map((work, i) => (
+            <li key={`${i}-${work.url}`}>
+              <button type="button" className="lp" aria-pressed={i === index} onClick={() => setIndex(i)}>
+                <span className="lp-art">
+                  <span className="lp-disc" />
+                  <span className="lp-sleeve">
+                    <Picture work={work} size="mq" />
+                  </span>
                 </span>
-              </span>
-              <span className="lp-title">
-                <OneLine text={work.title} />
-              </span>
-            </div>
-          </li>
+                <span className="lp-title">
+                  <OneLine text={work.title} />
+                </span>
+              </button>
+            </li>
+          ))}
         </ul>
-        {portfolio.more && (
-          <a className="button lp-more" href={portfolio.more} target="_blank" rel="noopener noreferrer">
-            더 많은 음원 보기
-          </a>
-        )}
       </section>
     </div>
   )
