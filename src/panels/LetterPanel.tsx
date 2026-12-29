@@ -245,7 +245,7 @@ export function LetterPanel({ state, onChange }: Props) {
           <button type="button" className="button" onClick={() => copy(shop.discordId, 'ID를 복사했어요.', 'ID를 직접 선택해서 복사해 주세요.')}>
             ID 복사
           </button>
-          <p className="hint">디스코드의 친구 추가하기에 ID를 붙여 넣고, 친구가 되면 편지를 붙여 넣어 보내 주세요.</p>
+          <p className="hint">"디스코드(또는 X) 친구 추가 후 아래의 편지 내용을 보내주세요."</p>
         </div>
         <pre className="receipt">{letterText(state)}</pre>
         <button type="button" className="button primary wide" onClick={() => copy(letterText(state), COPIED)}>
