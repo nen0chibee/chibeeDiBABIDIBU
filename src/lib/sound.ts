@@ -12,7 +12,7 @@ for (const name of ['door', 'steps'] as const) {
 }
 
 /** 음원마다의 크기. 1이 파일 그대로입니다. */
-const volume = { door: 0.25, steps: 0.6 }
+const volume = { door: 0.25, steps: 1 }
 
 /** 받아 둔 음원이 있으면 틀고 true */
 function clip(name: 'door' | 'steps') {
