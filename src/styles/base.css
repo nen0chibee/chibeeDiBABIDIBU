@@ -13,8 +13,8 @@
   --sky: #bfe6f7;
   --white: #ffffff;
   --shadow: rgb(74 44 23 / 0.18);
-  --title-font: 'IM Fell English', 'Song Myung', serif;
-  font: 400 16px/1.6 'Gowun Batang', serif;
+  --title-font: 'IM Fell English', 'Song Myung', 'Batang', 'AppleMyungjo', serif;
+  font: 400 16px/1.6 'Gowun Batang', 'Batang', 'AppleMyungjo', serif;
   color: var(--ink);
   background: var(--cream);
 }
