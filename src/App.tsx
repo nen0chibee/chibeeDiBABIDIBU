@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { useBgm } from './hooks/useBgm.ts'
 import { useSound } from './hooks/useSound.ts'
 import { useMarks } from './hooks/useMarks.ts'
 import { usePanel } from './hooks/usePanel.ts'
@@ -28,6 +29,9 @@ export function App() {
   const markLabel = finePointer ? 'CLICK' : 'TOUCH'
   const [soundOn, toggleSound, sfx] = useSound()
 
+  // 안에 있는 동안 배경음악을 틀고, 대표작을 듣는 곳(LP바, 포트폴리오)에서는 멈춥니다.
+  const startBgm = useBgm(soundOn && ['near', 'open', 'inside'].includes(phase) && panel !== 'portfolio' && at !== 'bar')
+
   // 장면이 바뀔 때 그 자리에 어울리는 효과음을 냅니다.
   useEffect(() => {
     if (phase === 'open') sfx('door')
@@ -50,6 +54,7 @@ export function App() {
     <main
       className={`stage${walking ? ' walking' : ''}${marks ? '' : ' no-marks'}`}
       onClickCapture={(e) => {
+        if (soundOn && (e.target as Element).closest('.doorway')) startBgm()
         // 패널 안의 버튼을 누를 때 나는 작은 소리
         if ((e.target as Element).closest('dialog button, dialog input[type="checkbox"]')) sfx((e.target as Element).closest('.lp') ? 'vinyl' : 'tick')
       }}
